@@ -1,7 +1,7 @@
 import os,json,urllib.request as U
 from base64 import b85decode as bd
 from lzma import decompress as lz
-Z='{Wp48S^xk9=GL@E0stWa8~^|S5YJf5-~}B5?OgyM55xo;tMn@XdNWlCO~Q+%-OI5fi@S8C1|>OrOKNMMT)5<L<>%eoaU3`-AiG<eXG{hDy^uMp#n^70#*y7AXI{XWpt6zn#iXfTwtFN9UPmptA&SB=HtZR<1e<_{laLsI>EA65mb4ZQO)Hg#ijs(P;~HU+0XD{Gk9h2gxSh>-KM^Pesex>!0P`8YR_&$pDPP#olQ;uO`G@4wznsGPTcmF$Qutp*AINc6C3-{yYQ2?xy7t?&rV1nnI^LraY{f`1aU~Iv`Hl4CKF29m|4qG$f^mi(vdtFX2|=4ugAN~&J+m{!B3Pq61#8wq!Z&X|JaBiW{KXdGQBwzY30*z#KRMY`)^{2BlOPc^Rtt#^5XqK~2x<N^|AY<qm_iGCiq#QBv+o>nY6|?_rMWRx1m^6H?=hK8n~Zp?+|OR>kvlL9b)N(ybc^BeP>Z<qQB5(-kq?5`$zkLRhiE>#k<g=M6KpMSFIE2LpRK{E*PS(mNMs2@OUOwdr-RP+=CO$Mr2XClKyya5(+=!z`aE5V2z%K_1?Blk?Q{X{uj|6{cU~zscSs)yr{5jUyPSUW@2jB8(py9v7*sl59d8vyn@Wk|5&0nmn4RpGteE#|J9YtPrH*g30oJY!F<#q1!e5cI=ZC*!YVah=ZbPmxN1y1^mr7fXPr&Y?$Fve?OM(kLQ1*y|CbXNNTzU&A(f)s-SWMnwz)=yHay)fRd+o6b%oy55x&d`!t<*<yXk<NZ*>%de()IZ@`Wa}D<kG|O-GZZ>TmRHc(Z|ZZVnlfqd1XEB+xL^{V7YAjxg1@6!h(hjVA|m)0)OAN=#;wsi3uny1}Iwn{Z`Q;Jid&F;Al$N&`QE@0yDSa`L0N69gwC!JN+g2fgwNy#eBi%>89t=<hZH!K=8Log-19rh<#G%A|dlWpns?uEI>nul_H#CYd$i-6xH6oQl~+YEiqdLDc~FIxXb_m00000PouEFafO|o00D^xo(cc}EO(+MvBYQl0ssI200dcD'
+Z='{Wp48S^xk9=GL@E0stWa8~^|S5YJf5-~}B5>RkXJkOV8H>znLAH<kjviC)#9i5D6oF~WYmi14t8Bp?YHIb%AwZgiD^kmfKCHw4_hyh!-1;?3#Fc9EkVe`-^a4#1u~AL6ZZX8{IOSx5X>X_^gknuTv{neQLI1sd0Vp(rX025)nsGq7JY6^Vs0Vbi3(rNbpRhh;Rv^hSqaMP!2EWgC5&_3Zs1OWQFX4djWyS#MhWb~g&;L-~#Rs^W{j3NX!yieXZ55d72{^J@9IGSE>D^8DjTP5f6)8rYkO1hm)LId;h|rNGZ$C#@evE<FvR?^qb_{aa_k9oUl3J(XI@qQ@Q`+7RM=FIv-B$51*_kEu!K)j#YP(m+-~uefU}h?~oU7i1iofIyH3Kw6ONZ+<W9nwMR-U@1>o)Ji~#)DINF*#6MPX~w#bmhdv_)NuBwL?5ZdMzCBJKVyGpz!1F*>O~c3HUM>wpqF4WV8aOAFOFBGg_m^E<@t($jfqv_c)7^svT=?Y-9C>cm@2ZlP*vb&bE~c=AO00??m=|^Wp9qK45x_imJe>VD$32Y?-ogmH1n2Ev|_tx5E7KJ3+goCPLK_4y8;}Zdjiaf2Co$t-hRDxUqb?~#*+Y}&1^s7_y%RGDNmN@gli{i1<_dSbzB*f&eWyMwyT;Ovn+hoq-2Z6lKJmz*uCb)d<~FDBfU_M@ak~gOT=jWXQ5gwx^)5{F;@rI*Q1zjO$3V^4%2_@#Rr~dvBlNm`SSt#MVzo<3&mTA0jvLvsEruN;9~iB#5H!O9QxQgY`n~^pyAAY(fdZ=W<Dvv|54QBM2hCrMPs8)4Xan1+EZ~5_%&7b>ui>Lz?=fib~jk73w454g*^q+5+;X#d?sDNE&@E$k^P$FF=M`8pBfQl#<8$7H0t>tyQmqQG~*ey-y{n_SV;5Qaw7Y;gaP7m<s4$-U(2-eI3PV2e3guTTO6_rafMi}T&oP111x>AxNZVHwn-QO00000p&dD7qU;z200D*uo(cc}`Nj0qvBYQl0ssI200dcD'
 D=lz(bd(Z))
 C=[sum(D[f*10+i]*8<<(16*i) for i in range(10)) for f in range(128)]
 I=sum((D[1280+i]*8+32256)<<(16*i) for i in range(10))
@@ -26,7 +26,7 @@ def E(v,w,k,s):
  t=0
  for i in range(10):
   x=max(0,min(255,(a>>(16*i)&65535)-32768-n*512));t+=O[i]*x*x
- return (t-103822)//520200
+ return (t-478611)//520200
 def R(i,o,e,k,s,p,c,g):
  r=[]
  for a,b,d in J[i]:
@@ -106,5 +106,5 @@ while 1:
  g=post('/game',{})
  if g['status']=='done':break
  while g['status']=='your_move':
-  v,w,k,s=parse(g['position']);TT.clear();LM=max(5000,g['clock_left_ms']//18);q=nm(P(v,w,k,s));L=g['legal_moves'];q=q if q in L else L[0]
+  v,w,k,s=parse(g['position']);TT.clear();LM=40000;q=nm(P(v,w,k,s));L=g['legal_moves'];q=q if q in L else L[0]
   g=post('/move',{'game':g['game'],'move':q})

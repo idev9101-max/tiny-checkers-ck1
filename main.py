@@ -1,11 +1,12 @@
 import os,json,urllib.request as U
 from base64 import b85decode as bd
 from lzma import decompress as lz
-Z='{Wp48S^xk9=GL@E0stWa8~^|S5YJf5-~}B5>RkXJkOV8H>znLAH<kjviC)#9i5D6oF~WYmi14t8Bp?YHIb%AwZgiD^kmfKCHw4_hyh!-1;?3#Fc9EkVe`-^a4#1u~AL6ZZX8{IOSx5X>X_^gknuTv{neQLI1sd0Vp(rX025)nsGq7JY6^Vs0Vbi3(rNbpRhh;Rv^hSqaMP!2EWgC5&_3Zs1OWQFX4djWyS#MhWb~g&;L-~#Rs^W{j3NX!yieXZ55d72{^J@9IGSE>D^8DjTP5f6)8rYkO1hm)LId;h|rNGZ$C#@evE<FvR?^qb_{aa_k9oUl3J(XI@qQ@Q`+7RM=FIv-B$51*_kEu!K)j#YP(m+-~uefU}h?~oU7i1iofIyH3Kw6ONZ+<W9nwMR-U@1>o)Ji~#)DINF*#6MPX~w#bmhdv_)NuBwL?5ZdMzCBJKVyGpz!1F*>O~c3HUM>wpqF4WV8aOAFOFBGg_m^E<@t($jfqv_c)7^svT=?Y-9C>cm@2ZlP*vb&bE~c=AO00??m=|^Wp9qK45x_imJe>VD$32Y?-ogmH1n2Ev|_tx5E7KJ3+goCPLK_4y8;}Zdjiaf2Co$t-hRDxUqb?~#*+Y}&1^s7_y%RGDNmN@gli{i1<_dSbzB*f&eWyMwyT;Ovn+hoq-2Z6lKJmz*uCb)d<~FDBfU_M@ak~gOT=jWXQ5gwx^)5{F;@rI*Q1zjO$3V^4%2_@#Rr~dvBlNm`SSt#MVzo<3&mTA0jvLvsEruN;9~iB#5H!O9QxQgY`n~^pyAAY(fdZ=W<Dvv|54QBM2hCrMPs8)4Xan1+EZ~5_%&7b>ui>Lz?=fib~jk73w454g*^q+5+;X#d?sDNE&@E$k^P$FF=M`8pBfQl#<8$7H0t>tyQmqQG~*ey-y{n_SV;5Qaw7Y;gaP7m<s4$-U(2-eI3PV2e3guTTO6_rafMi}T&oP111x>AxNZVHwn-QO00000p&dD7qU;z200D*uo(cc}`Nj0qvBYQl0ssI200dcD'
+Z='{Wp48S^xk9=GL@E0stWa8~^|S5YJf5-~}B5?p**NVFZ9b4@u_iIOf{1X)YhUMPY^+)|3Q$doN1MPq88vz(6FJVvsDTu4#>nt*$kGp6YNL^yUR_ni#BJBZN4En(iQoChUzxyMzdG13iZkk16Rf(-bVOEuM+gYn07p9ZE{}yUbrGd`ya%A984yg><66GDV?^$I=h&yP=LW10J3FF;F1i)dO7a_xh4ipQ1J5Fqpp>o2=n4!<fSrg{fK<;gwn&?Nkxf6PG-so1E0IhHbN-15tXqbHH6jAOtK&y{FRRi^GB<`RkN$CX&E_m<~j$dkk)W$3$h#@4i*4f=fflEmC`?$BP&vQH0Bi5h?d){E|0npJ7A$M4IW1dtQfvXzCdtSqSWgo;p<?UobmvLHhrGu}V;I+UYBs4)Yr#jaNaH+7(MsmUlG2yu<~8&4sY8JMtD<nM9L=&$1UTo$%D@Yxwzu-iL0%ao5|BkP<~r4rc0ZM8I(5imKi$?|XkH|DWLjxcxF-3R0tedpmR_hns3cKjG_+Y25Ig0v)yY6E}2{`Dj#3_3-}c;qWHzc|a%sicP|j05WGd&B%`l3iV7@n))8t;$8dmg#0irEMTAVUq!KZVO9?>y+ffw;WJvWG7pY*R;9G7hAVodrC<sn%S0*&(%YR<k6X>#)Kbstz10G{!<<GO+Xsr1iU<}ybzhS^hC(Cw_4r4RoQ59&G2v9;!MK`u{J=7Sn_y{-<S9PzXKxa*1@%ehC=$Cz{t?7$<APk^;E&~I)}NpQQHk!n1|1%WLC1Afc{?74j>H~=)((mTCvTz6M}nS1`3<x%+EQSs9Bc-t#s{PS_Bo*A*RWdL%yW%LU2ttrwb_(soMb<r#@VJ#H~Hsq4qRf*a7>QQnQ|-H4Yse+iKPq-;6|agm7DuNaQIOTc!uHeLk)d_g;WEtzpf)3ST3y^!)tNnUuuE^3Bix-#${NyH#Py()l{h-IQ{8r+vOdHk7a|W&f{(X00000SwPZr)tHGz00D{yo(cc}f(16CvBYQl0ssI200dcD'
 D=lz(bd(Z))
 C=[sum(D[f*10+i]*8<<(16*i) for i in range(10)) for f in range(128)]
 I=sum((D[1280+i]*8+32256)<<(16*i) for i in range(10))
 O=[int.from_bytes(D[1290+2*i:1292+2*i],'little',signed=1)*2 for i in range(10)]
+F=int.bit_count
 N=[];J=[]
 for i in range(32):
  r=i//4;f=2*(i%4)+r%2;ns=[];js=[]
@@ -26,7 +27,7 @@ def E(v,w,k,s):
  t=0
  for i in range(10):
   x=max(0,min(255,(a>>(16*i)&65535)-32768-n*512));t+=O[i]*x*x
- return (t-478611)//520200
+ return (t-469244)//520200+40*(F(v)-F(w))+15*(F(v&k)-F(w&k))
 def R(i,o,e,k,s,p,c,g):
  r=[]
  for a,b,d in J[i]:
@@ -58,13 +59,12 @@ def T(v,w,k,s,d,a,b,p):
  global NC;NC+=1
  if NC>LM:raise X
  q=(v,w,k,s);t=TT.get(q)
- if t and t[1]>=d:return t[0]
  o,e=(v,w)if s==0 else(w,v)
  M=G(o,e,k,s)
  if not M:return -999999+p
  c=len(M[0][0])>2or abs(M[0][0][1]//4-M[0][0][0]//4)==2
  if d<=0 and not c:return E(v,w,k,s)
- if c:M.sort(key=lambda m:-m[1].bit_count())
+ if c:M.sort(key=lambda m:-F(m[1]))
  if t:M.sort(key=lambda m:m!=t[2])
  be=-1e9;bm=None
  for m in M:
@@ -79,7 +79,7 @@ def P(v,w,k,s):
  global NC;NC=0;o,e=(v,w)if s==0 else(w,v)
  M=G(o,e,k,s);bm=M[0]
  for d in range(1,64):
-  M.sort(key=lambda m:m!=bm);be=-1e9;a=-1e9;cm=M[0]
+  M.sort(key=lambda m:m!=bm);be=a=-1e9;cm=M[0]
   try:
    for m in M:
     x,y,z=A(o,e,k,s,m);nv,nw=(x,y)if s==0 else(y,x)
